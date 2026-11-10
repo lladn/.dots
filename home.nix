@@ -97,7 +97,7 @@ in
       aws-prod-use1 = "aws --profile prod --region us-east-1";
       aws-dev-euw2 = "aws --profile dev --region eu-west-2";
       aws-dev-euw1 = "aws --profile dev --region eu-west-1";
-      export ANTHROPIC_API_KEY="$(security find-generic-password -a "$USER" -s "anthropic-api-key" -w)"
+      export ANTHROPIC_API_KEY="$(security find-generic-password -a "$USER" -s "anthropic-api-key" -w)";
     };
   };
 

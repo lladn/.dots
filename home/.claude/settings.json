@@ -98,7 +98,7 @@
       "Bash(tofu workspace delete*)"
     ]
   },
-  "model": "sonnet",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -119,17 +119,6 @@
             "type": "command",
             "command": "bash '/Users/louieladiona/.claude/hooks/herdr-agent-state.sh' session",
             "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash '/Users/louieladiona/.claude/commands/lint.sh'",
-            "timeout": 60
           }
         ]
       }

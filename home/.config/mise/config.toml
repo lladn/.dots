@@ -1,6 +1,7 @@
 [tools]
 "cargo:tree-sitter-cli" = "latest"
 go = "latest"
-herdr = "latest"
+hugo = "latest"
 node = "lts"
 "npm:tree-sitter-cli" = "latest"
+terraform = "1.13.3"

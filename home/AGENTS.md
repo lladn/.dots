@@ -18,7 +18,7 @@
 - When using the `aws` cli only read-only is allowed, and when a command needing greater permission is required, ask the user what to do in clear instruction.
 - For multi-step plans, comparisons, or diagrams, invoke the `lavish` skill and present them as an HTML artifact. and Don't use the claude artifacts make the `lavish` a default html artifact.
 - Always respect and apply the rules from the i-have-adhd plugin to ensure on point instruction.
-- When coding use the `ponytail` skill, and invoke the `commands/lint.sh` when showing me the code output.
+- When coding use the `ponytail` skill, and invoke the @~/.claude/CODE.md
 - Doin PR review use the commands/pr-review.md instruction.
 - When doing commands invoke @~/.claude/RTK.md
 

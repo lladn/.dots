@@ -57,7 +57,7 @@ macos-titlebar-style = transparent
 macos-titlebar-proxy-icon = hidden
 macos-icon = blueprint
 macos-titlebar-proxy-icon=hidden
-macos-window-buttons = hidden
+#macos-window-buttons = hidden
 font-family = Hack Nerd Font
 adjust-cell-height = 15%
 

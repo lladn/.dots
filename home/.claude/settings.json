@@ -22,6 +22,13 @@
       "Bash(quarto render *)",
       "Bash(sed *)",
       "Bash(mkdir *)",
+      "Bash(aws sts get-caller-identity:*)",
+      "Bash(aws cloudwatch get-metric-statistics:*)",
+      "Bash(aws cloudwatch describe-*:*)",
+      "Bash(aws elbv2 describe-*:*)",
+      "Bash(aws logs filter-log-events:*)",
+      "Bash(aws logs start-query:*)",
+      "Bash(aws logs get-query-results:*)",
       "Bash(aws * describe-*)",
       "Bash(aws * list-*)",
       "Bash(aws * get-*)",
@@ -47,7 +54,6 @@
       "Bash(git restore*)",
       "Bash(git checkout -- *)",
       "Bash(git branch -D*)",
-      "Bash(curl *)",
       "Bash(wget *)",
       "Bash(aws configure *)",
       "Bash(aws secretsmanager get-secret-value*)",
@@ -63,7 +69,6 @@
       "Bash(aws s3 sync*)",
       "Bash(aws iam *)",
       "Bash(aws sso *)",
-      "Bash(aws sts assume-role *)",
       "Bash(aws s3 rb *)",
       "Bash(aws s3 rm * --recursive*)",
       "Bash(aws ec2 terminate-instances *)",
@@ -98,7 +103,7 @@
       "Bash(tofu workspace delete*)"
     ]
   },
-  "model": "opus",
+  "model": "opus[1m]",
   "hooks": {
     "PreToolUse": [
       {
@@ -124,9 +129,14 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/louieladiona/lladn/project/claude-auto-handoff/statusline/handoff-link.sh bash /Users/louieladiona/.claude/statusline-command.sh"
+  },
   "enabledPlugins": {
     "i-have-adhd@i-have-adhd": true,
     "ponytail@ponytail": true,
+    "serene@local": true,
     "cc-plugin-telemetry@builtin": false
   },
   "extraKnownMarketplaces": {
@@ -153,11 +163,18 @@
   "modelSettings": {
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
     }
   },
-  "theme": "dark",
-  "autoCompactEnabled": true,
+  "theme": "dark-ansi",
+  "autoCompactEnabled": false,
   "autoCompactThreshold": 80,
   "notifications": true,
-  "autoUpdate": true
+  "autoUpdate": true,
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "/Users/louieladiona/lladn/project/claude-auto-handoff",
+    "AUTO_HANDOFF_TOKENS": "110000"
+  }
 }

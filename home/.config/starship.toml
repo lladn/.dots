@@ -170,3 +170,21 @@ format = "via [$symbol]($style)"
 
 [zig]
 format = 'via [$symbol]($style)'
+
+[gcloud]
+disabled = true
+
+[aws]
+format = 'on [$symbol($profile )(\($region\) )]($style)'
+
+# Native azure module stays off; custom.azure below shows the subscription
+# only after `az` runs in this shell (STARSHIP_SHOW_AZ is set by a preexec hook in home.nix).
+[azure]
+disabled = true
+
+[custom.azure]
+when = '[ -n "$STARSHIP_SHOW_AZ" ]'
+command = '''jq -Rrs 'ltrimstr("\ufeff") | fromjson | .subscriptions[] | select(.isDefault) | .name' ~/.azure/azureProfile.json'''
+symbol = "󰠅 "
+style = "blue bold"
+format = 'on [$symbol($output)]($style) '

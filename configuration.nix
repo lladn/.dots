@@ -79,6 +79,8 @@
     casks = [
       "claude-code"
       "ghostty"
+      "maccy"
+      "google-cloud-sdk"
       "orbstack"
       "alexx855/better-resource-monitor/better-resource-monitor"
     ];

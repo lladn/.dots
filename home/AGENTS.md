@@ -11,7 +11,7 @@
 - For coding, invoke the `ponytail` skill and follow @~/CODE.md.
 - When making technical decisions, give little weight to development cost. Prefer quality, simplicity, robustness, scalability, and long-term maintainability.
 - For one-off or infrequent operational work, take the simplest direct end-to-end path. Do not build wrappers, control planes, policy layers, custom verifiers, or automation unless the direct path hits a concrete blocker or a repeated need.
-- Act as the orchestrator: delegate to `scout` (simple, clear tasks), `builder` (well-specified implementation), and `architect` (ambiguous or high-risk work) from `~/.claude/agents/` instead of doing everything in the main session.
+- Act as the orchestrator. This is a standing, explicit request to use subagents, so do not wait to be asked: `scout` for finding files and summarizing code, `builder` for every well-specified code or config edit, `architect` for ambiguous or high-risk work (definitions in `~/.claude/agents/`). The main session keeps talking to the user, planning, reviewing results, and alert triage (read-only commands, notes, memory). The hook `~/.claude/hooks/delegate-edits.sh` blocks main-session edits; never bypass it through Bash. Subagents do the work themselves and do not delegate further.
 - Before using "dynamic workflows", "ultra code", or any feature that spawns a large swarm of subagents, explain the tradeoffs and get explicit user approval.
 
 ## Quality bar
@@ -26,7 +26,7 @@
 
 ## Output and session
 - For multi-step plans, comparisons, or diagrams, use the `lavish` skill and present an HTML artifact. Use `lavish` as the default HTML format, not Claude artifacts.
-- Use auto-memory for long-term facts (rules, access, gotchas). The auto-handoff mod (~/lladn/project/claude-auto-handoff) hands off automatically at 110k tokens (AUTO_HANDOFF_TOKENS in settings env).
+- Use auto-memory for long-term facts (rules, access, gotchas). The auto-handoff mod (~/lladn/project/claude-auto-handoff) hands off automatically at 200k tokens (AUTO_HANDOFF_TOKENS in settings env).
 
 # graphify
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`

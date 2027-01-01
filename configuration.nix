@@ -75,9 +75,10 @@
     brews = [
       "herdr"  # not in nixpkgs
       "morantron/tmux-fingers/tmux-fingers"  # binary used by the TPM plugin
+      "mongodb-atlas"
     ];
     casks = [
-      "claude-code"
+      "claude-code@latest"
       "ghostty"
       "maccy"
       "google-cloud-sdk"

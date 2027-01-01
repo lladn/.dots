@@ -28,7 +28,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
 })
 
 which_key.add({
-  { "<leader>e", "<cmd>NvimTreeToggle<CR>",                              desc = "Toggle file explorer" },  { "<leader>w", "<cmd>up<CR>",                                          desc = "Save current file" },
+  -- On the start screen, swap the dashboard for an empty buffer before opening the tree.
+  {
+    "<leader>e",
+    function()
+      if vim.bo.filetype == "alpha" then vim.cmd.enew() end
+      vim.cmd.NvimTreeToggle()
+    end,
+    desc = "Toggle file explorer"
+  },
+  { "<leader>w", "<cmd>up<CR>",                                          desc = "Save current file" },
   { "<leader>W", "<cmd>wa<CR>",                                          desc = "Save all files" },
   { "<leader>q", "<cmd>bdelete<CR>",                                     desc = "Close current buffer" },
   { "<leader>Q", "<cmd>qa<CR>",                                          desc = "Quit all and exit" },
